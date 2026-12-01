@@ -1,0 +1,70 @@
+{
+    "ContractId": "6b06b20e4d87d3b4c0f08060",
+    "HasVat": false,
+    "ContractDoc": {
+        "ContractName": "ui-test-new-shablon",
+        "ContractExpireDate": "2026-11-25",
+        "ContractPlace": "ui-test-new-shablon",
+        "ContractNo": "ui-test-new-shablon",
+        "ContractDate": "2026-11-25"
+    },
+    "Owner": {
+        "Tin": "305395454",
+        "Name": "\"INTERACTIVE ROBOT SOLUTIONS\" MCHJ",
+        "Address": "111111, Город Ташкент, 1, 1, 1",
+        "WorkPhone": "",
+        "Mobile": null,
+        "Fax": "",
+        "Oked": "32400",
+        "Account": "20208000300858439001",
+        "BankId": "00973",
+        "FizTin": "30107810910066",
+        "Fio": "MURODOV FARRUX SHARIPOVICH",
+        "BranchCode": "1",
+        "BranchName": "Test_Filial"
+    },
+    "Clients": [
+        {
+            "Tin": "302563857",
+            "Name": "\"SPACE ONLINE GENESIS\" MCHJ",
+            "Address": "111111, Ташкентская область, test, test, 1",
+            "WorkPhone": "",
+            "Mobile": null,
+            "Fax": "",
+            "Oked": "62010",
+            "Account": "20208000900214706001",
+            "BankId": "01067",
+            "FizTin": "31105710190091",
+            "Fio": "FAYZULLAYEV SHUXRAT NASIBULLAYEVICH",
+            "BranchCode": "6",
+            "BranchName": "Space online genesis -  Filial-2"
+        }
+    ],
+    "Products": [
+        {
+            "CatalogCode": "09800001009000000",
+            "CatalogName": "Программные продукты",
+            "BarCode": "",
+            "Summa": 1.0,
+            "DeliverySum": 1.0,
+            "VatRate": 0.0,
+            "VatSum": 0.0,
+            "DeliverySumWithVat": 1.0,
+            "WithoutVat": true,
+            "OrdNo": "1",
+            "Name": "ui-test-new-shablon",
+            "MeasureId": null,
+            "PackageCode": "1500242",
+            "PackageName": "шт.",
+            "Count": 1.0
+        }
+    ],
+    "Parts": [
+        {
+            "OrdNo": "1",
+            "Title": "Подробное описание товара(услуг):",
+            "Body": "ui-test-new-shablon"
+        }
+    ],
+    "OwnerInn": "305395454"
+}

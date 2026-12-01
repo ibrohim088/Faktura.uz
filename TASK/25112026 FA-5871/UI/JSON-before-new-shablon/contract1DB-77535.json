@@ -1,0 +1,104 @@
+{
+  "contractName": "part-2-dev-test-1",
+  "contractNumber": "part-2-dev-test-1",
+  "contractDate": "25.11.2026",
+  "contractExpireDate": "25.11.2026",
+  "contractPlace": "part-2-dev-test-1",
+  "owner": {
+    "inn": "305395454",
+    "name": "\"INTERACTIVE ROBOT SOLUTIONS\" MCHJ",
+    "address": "111111, Город Ташкент, 1, 1, 1",
+    "mfo": "00973",
+    "phone": "",
+    "mobile": null,
+    "fax": "",
+    "oked": "32400",
+    "ndsCode": null,
+    "account": "20208000300858439001",
+    "bank": "КУКОН Ш., ХАТ БАНКИ \"УНИВЕРСАЛ БАНК\" БОШ ОФИСИ",
+    "fizInn": "30107810910066",
+    "fizName": "MURODOV FARRUX SHARIPOVICH",
+    "branchCode": "1",
+    "branchName": "Test_Filial",
+    "companyFizInn": "30107810910066"
+  },
+  "hasVat": false,
+  "isServiceMannualCalculate": false,
+  "isServiceCalculateFromEnd": false,
+  "isServiceRoundPointCalculate": false,
+  "invoiceServicesDeliveryCostTotal": "1.00",
+  "invoiceServicesVatAmountTotal": "",
+  "invoiceServicesTaxAmountTotal": "",
+  "invoiceServicesTotalPrice": "1.00",
+  "invoiceServicesTotalPriceInWords": "Один сум 00 тийин",
+  "hasExcise": false,
+  "clients": [
+    {
+      "inn": "302563857",
+      "name": "\"SPACE ONLINE GENESIS\" MCHJ",
+      "address": "111111, Ташкентская область, test, test, 1",
+      "mfo": "01067",
+      "phone": "",
+      "mobile": null,
+      "fax": "",
+      "oked": "62010",
+      "ndsCode": "326030104645",
+      "account": "20208000900214706001",
+      "bank": "ТОШКЕНТ Ш., \"ИПАК ЙУЛИ\" АИТ БАНКИНИНГ ЧИЛОНЗОР ФИЛИАЛИ",
+      "fizInn": "31105710190091",
+      "fizName": "FAYZULLAYEV SHUXRAT NASIBULLAYEVICH",
+      "branchCode": "6",
+      "branchName": "Space online genesis -  Filial-2",
+      "companyFizInn": "31105710190091"
+    }
+  ],
+  "parts": [
+    {
+      "title": "Подробное описание товара(услуг):",
+      "body": "part-2-dev-test-1"
+    }
+  ],
+  "services": [
+    {
+      "number": 1,
+      "title": "part-2-dev-test-1",
+      "measurement": "шт.",
+      "measurementCode": "1500242",
+      "quantity": 1,
+      "pricePerItem": "1",
+      "price": "1.00",
+      "taxRate": 0,
+      "taxAmount": 0,
+      "deliveryCost": "1.00",
+      "vatRate": "",
+      "vatAmount": "",
+      "vatRateDisplay": "Без НДС",
+      "vatAmountDisplay": "Без НДС",
+      "deliveryCostWithTaxes": "1.00",
+      "deliveryCostWithTaxesDisplay": "",
+      "serial": "",
+      "baseSumma": "",
+      "profitRate": "",
+      "exciseRate": "",
+      "exciseSum": "",
+      "catalog": {
+        "id": 0,
+        "code": "09800001009000000",
+        "name": "Программные продукты",
+        "title": "09800001009000000 - Программные продукты",
+        "usePackage": true,
+        "packageNames": [
+          {
+            "code": "1500242",
+            "name": "шт.",
+            "packagetType": "1"
+          }
+        ]
+      },
+      "barcode": "",
+      "origin": "",
+      "originName": ""
+    }
+  ],
+  "hasLgotaDetails": false
+}

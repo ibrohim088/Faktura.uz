@@ -1,0 +1,148 @@
+SELECT TOP (1000) [ID]
+    ,[Title]
+    ,[FileName]
+    ,[CreateDate]
+    ,[UpdateDate]
+    ,[Type]
+    ,[CompanyStatus]
+    ,[IsSign]
+    ,[SignDate]
+    ,[SentDate]
+    ,[IsDeleted]
+    ,[DeletedDate]
+    ,[EmployeeID]
+    ,[IsArchive]
+    ,[UniqueID]
+    ,[IsFullDeleted]
+    ,[ZipFile]
+    ,[ViewedDate]
+    ,[OriginalFilename]
+    ,[ContractorStatus]
+    ,[Content]
+    ,[CreationType]
+    ,[RegistryId]
+    ,[OwnerInn]
+    ,[ContractorInn]
+    ,[TotalPrice]
+    ,[OwnerUnitId]
+    ,[ContractorUnitId]
+    ,[ThirdSideInn]
+    ,[ThirdSideStatus]
+    ,[ThirdSideUnitId]
+    ,[IsPaid]
+FROM [CustomBranchTeamCity-Faktura].[dbo].[Document] order by CreateDate desc
+
+=====\/=====
+=====||=====
+=====||=====
+===\----/===
+====\  /====
+=====\/=====
+
+SELECT TOP (1000) [ID]
+    ,[JsonContent]
+    ,[DocumentId]
+FROM [CustomBranchTeamCity-Faktura].[dbo].[DocumentJsonContent] where DocumentId = '77537'
+
+=====\/=====
+=====||=====
+=====||=====
+===\----/===
+====\  /====
+=====\/=====
+
+{
+  "documentNumber": "",
+  "documentDate": "",
+  "contractNumber": "part-2-api-test-2",
+  "contractDate": "23.11.2026",
+  "contractName": "Договор аренды",
+  "contractPlace": "Toshkent sh.",
+  "contractExpireDate": "23.11.2026",
+  "owner": {
+    "inn": "305395454",
+    "name": "\"INTERACTIVE ROBOT SOLUTIONS\" MCHJ",
+    "fizInn": "32005760170087",
+    "fizName": "AKMALJON OMONOV",
+    "address": "Toshkent sh., Xalqobod, 8, ",
+    "phone": "",
+    "oked": "70100",
+    "account": "",
+    "mfo": "01033",
+    "bank": "AKB «Kapital bank» Chorsu filiali",
+    "okonx": "",
+    "ndsCode": "326030013822",
+    "branchCode": "1",
+    "branchName": "Test_Filial"
+  },
+  "clients": [
+    {
+      "inn": "302563857",
+      "name": "\"SPACE ONLINE GENESIS\" MCHJ",
+      "fizInn": "31105710190091",
+      "fizName": "FAYZULLAYEV SHUXRAT NASIBULLAYEVICH",
+      "address": "Taxtapul MFY, Turkqo‘rg‘on ko'chasi, 6 tor ko'chasi, 31-uy  ",
+      "mobile": "",
+      "oked": "62010",
+      "okonx": "",
+      "ndsCode": "",
+      "account": "20208000900214706001",
+      "bank": "ТОШКЕНТ Ш., \"ИПАК ЙУЛИ\" АИТ БАНКИНИНГ ЧИЛОНЗОР ФИЛИАЛИ",
+      "mfo": "01067",
+      "branchCode": "6",
+      "branchName": "Space online genesis -  Filial-2"
+    }
+  ],
+  "services": [
+    {
+      "number": "1",
+      "barcode": "",
+      "catalog": {
+        "code": "09800001009000000",
+        "name": "Программные продукты",
+        "title": "09800001009000000 - Программные продукты",
+        "usePackage": true,
+        "packageNames": [
+          {
+            "code": "1500242",
+            "name": "шт.",
+            "packagetType": "1"
+          }
+        ]
+      },
+      "title": "RTK xizmati",
+      "measurement": "шт.",
+      "measurementCode": "1500242",
+      "quantity": "1",
+      "pricePerItem": "1",
+      "deliveryCost": "1",
+      "vatRate": "",
+      "vatAmount": "0",
+      "vatRateDisplay": "Без НДС",
+      "vatAmountDisplay": "Без НДС",
+      "deliveryCostWithVat": "1",
+      "deliveryCostWithTaxes": "1",
+      "deliveryCostWithTaxesDisplay": "",
+      "origin": "",
+      "originName": ""
+    }
+  ],
+  "parts": [
+    {
+      "number": "1",
+      "title": "Shartnomaning asoslari, bahosi va to‘lov shartlari",
+      "body": "1.1.Shartnoma «Bajaruvchi»ning topshirig‘iga binoan «Bajaruvchi» tomonidan quyidagi ishlarni bajarilishini belgilaydi: Gyeodeziya ishlari: Doimiy ishlab turuvchi GNSS stansiyalaridan foydalanish.\r\n\r\n1.2.«Bajaruvchi»ush bu shartnoma imzolangandan so‘ng, shartnoma umumiy qiymatining 30 foizini oldindan, qolgan qismini esa ishni bajarish dalolatnomasi va belgilangan tartibda tugatilgan ishlarini qabul qilib olish hujjatlarini rasmiylashtirish mobayni da to‘lov ishlari amalga oshiriladi.\r\n\r\n1.3.Shartnomada belgilangan ishning qiymati markaz direktori tomonidan tasdiqlangan “Doimiy ishlab turuvchi GNSS stansiyalardan foydalanish bo‘yicha vaqtinchalik tariflari”dan aniqlanadi.\r\n\r\n1.4.Shartnomaning amal qilish muddati 31 dekabr 2022 yil.\r\n\r\n1.5. Ushbu shartnoma bo‘yicha bajariladigan ishlarning qiymati"
+    }
+  ],
+  "expansionItems": null,
+  "hasVat": false,
+  "invoiceServicesDeliveryCostTotal": "1",
+  "invoiceServicesVatAmountTotal": "1",
+  "invoiceServicesVatAmountTotalDisplay": "в т.ч НДС 1",
+  "invoiceServicesDeliveryCostWithTaxesTotal": "1",
+  "invoiceServicesTotalPrice": "1",
+  "invoiceServicesTotalPriceInWords": "bir million yetti yuz yigirma olti ming to`rt yuz qirq to`qqiz",
+  "invoiceServicesTotalQuantity": "1",
+  "invoiceServicesTotalPricePerItem": "1",
+  "hasLgotaDetails": false
+}

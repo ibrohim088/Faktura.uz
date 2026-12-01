@@ -1,0 +1,10 @@
+Войти - ссылка на https://account.faktura.uz/login
+Подключить сервисы - ссылка на https://account.faktura.uz/RegisterNew
+Выбрать тариф - ссылка на https://edo.faktura.uz/price
+Попробовать гибридный почта - https://app.faktura.uz/ru/HybridDocument/Add
+Подключить сервисы - ссылка на https://account.faktura.uz/RegisterNew
+Получить консультанцию - ссылка на https://t.me/fakturauzsupportbot
+
+
+языки - ru/uz/уз
+есть адаптатция на - (desktop, laptop, table, mobile)
