@@ -1,0 +1,11 @@
+bu task ga tegishli emas prod da ham huddi shunday muommo bor
+
+"INN": "200242936",
+"branch_code": "00052",
+"branch_name": "\"Hamkorbank\" АТБ СЕРГЕЛИ Универсал БХО ( ИНН 200242936)"
+
+api da dogovor yaratvotganda получатель qib shularni bervomman de kegin getroamingjson qilganimdan kegin yokida preview ni ochganimda 00052 branch_code bilan "Hamkorbank" АТБ СЕРГЕЛИ Универсал БХО ( ИНН 200242936) branch_name da yozib jonatvotganimda menda getroaming da va preview da boshqa turibdi 55 branch_code turibde branch_name vashe boshqa
+
+"BranchCode": "55",
+"BranchName": "12168 Tez Bank  \"CHET EL KAPITALI ISHTIROKIDAGI \"HAMKORBANK\" AKSIYADORLIK TIJORAT BANK "
+API dan yaratganda kegin uid boyicha getroamingjson qilganimda shu keldi 00052 orniga
