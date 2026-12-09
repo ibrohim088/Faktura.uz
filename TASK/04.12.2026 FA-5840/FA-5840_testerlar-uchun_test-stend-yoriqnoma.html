@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>FA-5840 — testerlar uchun yo'riqnoma (test stend)</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6478; --line:#dfe3ea; --bg:#f6f7f9; --ok:#1f8a4c; --warn:#b26a00; --bad:#b3261e; --acc:#2557d6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.55 "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 6px 0 10px; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  table { width:100%; border-collapse: collapse; background:#fff; margin: 8px 0 14px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align: top; }
+  th { background:#eef1f6; font-weight:600; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; background:#eef1f6; padding:1px 5px; border-radius:4px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; font-weight:600; }
+  .ok { background:#e3f4ea; color:var(--ok); } .warn { background:#fff1dc; color:var(--warn); } .bad { background:#fde7e5; color:var(--bad); }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 4px 0; }
+  .expect { border-left: 4px solid var(--ok); background:#f3faf6; padding:8px 12px; margin:8px 0; border-radius:0 6px 6px 0; }
+  .note { border-left: 4px solid var(--warn); background:#fff8ec; padding:8px 12px; margin:8px 0; border-radius:0 6px 6px 0; }
+  .toc a { color: var(--acc); text-decoration:none; } .toc li { margin: 2px 0; }
+  figure { margin: 10px 0 16px; } figure img { max-width:100%; border:1px solid var(--line); border-radius:8px; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>FA-5840 — avto-kelishuv ishtirokchilarini almashtirish</h1>
+<div class="sub">Testerlar uchun yo'riqnoma · test stend <code>test.faktura.uz</code> · tayyorlangan: 04.12.2026</div>
+
+<div class="card toc">
+  <b>Mundarija</b>
+  <ol>
+    <li><a href="#nima">Nima qilindi — 1 daqiqada</a></li>
+    <li><a href="#tayyor">Stendda tayyor turgan ma'lumotlar</a></li>
+    <li><a href="#oqim">Hujjat kelishuvga qanday tushadi</a></li>
+    <li><a href="#test">Test holatlari (qadam + kutilgan natija)</a></li>
+    <li><a href="#yangi">Yangi test hujjatini qanday yaratish</a></li>
+    <li><a href="#muammo">Muammo chiqsa — sabab va tuzatish</a></li>
+    <li><a href="#qaytarish">Sinov tugagach</a></li>
+  </ol>
+</div>
+
+<h2 id="nima">1. Nima qilindi — 1 daqiqada</h2>
+<p><b>Настройки → Автоотправка на согласование</b> sahifasidagi qoidada xodim (Исполнитель, Бюджетодержатель yoki Бухгалтер) almashsa, endi:</p>
+<ul>
+  <li>qoida yangi xodim bilan saqlanadi;</li>
+  <li>shu qoida bo'yicha kelishuvga ketgan va <b>eski xodim hali qaror qilmagan</b> hujjatlar yangi xodimga o'tadi;</li>
+  <li>har bir ko'chirilgan hujjat tarixida yozuv paydo bo'ladi: <code>Правило №… Роль: Eski → Yangi</code>;</li>
+  <li>qoida o'zgarishi kompaniya jurnaliga yoziladi.</li>
+</ul>
+<p>Buni ikki joydan qilish mumkin:</p>
+<table>
+  <tr><th>Qayerdan</th><th>Nima uchun</th></tr>
+  <tr><td><b>A. Ommaviy</b>: jadvalda checkbox → <b>«Изменить участников»</b></td><td>Bir nechta qoidada bir vaqtning o'zida rolni almashtirish (masalan, xodim ishdan ketdi)</td></tr>
+  <tr><td><b>B. Bitta qoida</b>: qoidaning tahrirlash (qalam) oynasi → <b>«Изменить»</b></td><td>Bitta qoidada xodimni almashtirish</td></tr>
+</table>
+<p>Ikkalasida ham avval <b>oldindan hisob</b> chiqadi — "nechta hujjat ko'chadi". Tasdiqlamaguncha hech narsa o'zgarmaydi.</p>
+<div class="note"><b>Ruxsat:</b> checkbox ustuni va «Изменить участников» tugmasi faqat rolida <b>66-ruxsat</b> («расширенные возможности согласования и загрузки») bor xodimga ko'rinadi.</div>
+
+<h2 id="tayyor">2. Stendda tayyor turgan ma'lumotlar</h2>
+<table>
+  <tr><th style="width:32%">Nima</th><th>Qiymat</th></tr>
+  <tr><td>Sayt</td><td><code>https://test.faktura.uz</code></td></tr>
+  <tr><td>Login / parol</td><td><code>jf.sardorbek@gmail.com</code> / <code>123456</code> (Sardorbek Jumaboyev)</td></tr>
+  <tr><td>Qabul qiluvchi kompaniya (qoidalar shu yerda)</td><td><b>305395454</b> — "INTERACTIVE ROBOT SOLUTIONS" MCHJ</td></tr>
+  <tr><td>Jo'natuvchi kompaniya</td><td><b>302378936</b> — "NATIJA SARI KONSALTING" MCHJ (imzo kaliti shu kompaniyaniki)</td></tr>
+  <tr><td>Test qoidasi</td><td>№ <b>2349</b> · shartnoma <code>FA5840-TEST-1</code> · sana <b>04.12.2026</b></td></tr>
+  <tr><td>Qoidadagi rollar</td><td>Исполнитель — <b>Xakimov Nosirbek</b> · Бюджетодержатель — <b>Eshmurodov Azizbek</b> · Бухгалтер — <b>Hasanov Umar</b></td></tr>
+  <tr><td>Kelishuvdagi test hujjati</td><td>Akt <code>FA5840-AKT-1</code> (ID 206747709). Hozirgi kelishuvchilar: Azizbek (navbatda), Umar. Initsiator — Sardor.</td></tr>
+  <tr><td>Kompaniyaning «Утверждающий»i</td><td><b>Murodov Farrux</b> — u qoidaga qo'yilsa, hujjatda ishtirokchi emas, tasdiqlovchi bo'ladi (6-bo'limga qarang)</td></tr>
+</table>
+<p>305395454 dagi boshqa xodimlar: Usanov Zamir, Filial Sardorbek, User Test va boshqalar — ularni "yangi xodim" sifatida tanlash mumkin.</p>
+<div class="note">Kompaniyani almashtirish: o'ng yuqorida ism → <b>«Мои организации»</b> → kerakli kompaniya → <b>«Разрешить»</b>.</div>
+
+<h2 id="oqim">3. Hujjat kelishuvga qanday tushadi</h2>
+<svg viewBox="0 0 1000 190" width="100%" role="img" aria-label="Avto-kelishuv oqimi">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+  <g font-family="Segoe UI, Arial" font-size="13">
+    <rect x="10" y="40" width="200" height="90" rx="10" fill="#fff" stroke="#2557d6"/>
+    <text x="110" y="70" text-anchor="middle" font-weight="600">Jo'natuvchi (302378936)</text>
+    <text x="110" y="92" text-anchor="middle">Akt: shartnoma № va sana</text>
+    <text x="110" y="112" text-anchor="middle">qoidadagi bilan bir xil</text>
+    <line x1="210" y1="85" x2="270" y2="85" stroke="#5b6478" marker-end="url(#ar)"/>
+    <rect x="272" y="40" width="200" height="90" rx="10" fill="#fff" stroke="#2557d6"/>
+    <text x="372" y="70" text-anchor="middle" font-weight="600">Imzolab yuboradi</text>
+    <text x="372" y="92" text-anchor="middle">shu payt avto-kelishuv</text>
+    <text x="372" y="112" text-anchor="middle">BIR MARTA ishlaydi</text>
+    <line x1="472" y1="85" x2="532" y2="85" stroke="#5b6478" marker-end="url(#ar)"/>
+    <rect x="534" y="40" width="200" height="90" rx="10" fill="#fff" stroke="#1f8a4c"/>
+    <text x="634" y="70" text-anchor="middle" font-weight="600">305395454 qoidasi</text>
+    <text x="634" y="92" text-anchor="middle">INN + № + sana mos</text>
+    <text x="634" y="112" text-anchor="middle">→ initsiator nomidan</text>
+    <line x1="734" y1="85" x2="794" y2="85" stroke="#5b6478" marker-end="url(#ar)"/>
+    <rect x="796" y="40" width="194" height="90" rx="10" fill="#e3f4ea" stroke="#1f8a4c"/>
+    <text x="893" y="70" text-anchor="middle" font-weight="600">Kelishuvda</text>
+    <text x="893" y="92" text-anchor="middle">Исполнитель → Бюджет.</text>
+    <text x="893" y="112" text-anchor="middle">→ Бухгалтер</text>
+    <text x="500" y="170" text-anchor="middle" fill="#5b6478">FA-5840 aynan shu "Kelishuvda" turgan, hali qaror qilinmagan hujjatlarni yangi xodimga o'tkazadi</text>
+  </g>
+</svg>
+<p>Qoida mos kelishi uchun: jo'natuvchi INN, qabul qiluvchi INN, shartnoma raqami va shartnoma <b>sanasi</b> (faqat kun, vaqt hisobga olinmaydi) bir xil bo'lishi, hujjat esa formal turda (Акт, Счет-фактура…) bo'lishi kerak.</p>
+
+<h2 id="test">4. Test holatlari</h2>
+<p>Har bir holatdan keyin natijani bazada <code>FA-5840_test-stend-kit/01_holat_tekshirish.sql</code> bilan ham ko'rish mumkin (5–7 bo'limlar).</p>
+
+<h3>TC-1. Checkbox va «Изменить участников» tugmasi <span class="tag ok">asosiy</span></h3>
+<ol class="steps">
+  <li>305395454 bilan kiring → <b>Настройки → Автоотправка на согласование</b>.</li>
+  <li><code>FA5840-TEST-1</code> qatoridagi checkbox'ni belgilang.</li>
+</ol>
+<div class="expect">Jadval ustida yashil panel chiqadi: «Выбрано правил: 1», <b>«Изменить участников»</b> va «Снять выбор». Yana qoida belgilansa, son oshadi. Sarlavhadagi checkbox sahifadagi hammasini belgilaydi.</div>
+<figure><img src="FA-5840_jira-skrinshotlar/01_qoidalar-tanlandi_izmenit-uchastnikov-tugmasi.jpg" alt=""><figcaption>Qoidalar tanlangan holat (lokal muhitdagi skrinshot, stendda ham shunday)</figcaption></figure>
+
+<h3>TC-2. 66-ruxsatsiz xodim</h3>
+<ol class="steps"><li>Rolida 66-ruxsat yo'q xodim bilan shu sahifani oching.</li></ol>
+<div class="expect">Checkbox ustuni ham, yashil panel ham <b>ko'rinmaydi</b>. Qoidalarni oddiy tahrirlash avvalgidek ishlaydi.</div>
+
+<h3>TC-3. Modal oyna</h3>
+<ol class="steps"><li>«Изменить участников» ni bosing.</li></ol>
+<div class="expect">Tanlangan qoidalar jadvali (Наименование, ИНН, № договора, Дата договора) va 3 ta maydon: Исполнитель, Бюджетодержатель, Бухгалтер. Ostida yozuv: «Поле, оставленное пустым, в выбранных правилах не изменится». Ro'yxatda faqat shu kompaniyaning kelishuv huquqi bor xodimlari chiqadi.</div>
+<figure><img src="FA-5840_jira-skrinshotlar/03_modal_ijrochi-va-byudjet-egasi-tanlandi.jpg" alt=""><figcaption>Modal: ikki rol to'ldirilgan</figcaption></figure>
+
+<h3>TC-4. Oldindan hisob va bekor qilish <span class="tag ok">asosiy</span></h3>
+<ol class="steps">
+  <li>Modalda <b>Бухгалтер = Usanov Zamir</b> ni tanlang (boshqa maydonlar bo'sh).</li>
+  <li>«Переназначить» ni bosing.</li>
+  <li>Chiqqan oynada <b>«Отменить»</b> ni bosing.</li>
+</ol>
+<div class="expect">Oyna: «Будет изменено правил: 1» va «Документов, ещё не согласованных прежним сотрудником (перейдут новому): 1». «Отменить» dan keyin qoida ham, hujjat ham <b>o'zgarmaydi</b>.</div>
+<figure><img src="FA-5840_jira-skrinshotlar/04_pereznachit-oldidan-popup_2-qoida-6-hujjat.jpg" alt=""><figcaption>Oldindan hisob oynasi (bu skrinshotda 2 qoida / 6 hujjat)</figcaption></figure>
+
+<h3>TC-5. Ommaviy almashtirishni qo'llash <span class="tag ok">asosiy</span></h3>
+<ol class="steps">
+  <li>TC-4 ni takrorlang, lekin oxirida <b>«Переназначить»</b> ni bosing.</li>
+  <li>Jadvalni ko'ring.</li>
+  <li>Hujjatni oching: <b>Документы</b> → 305395454 → «На согласовании» → <code>FA5840-AKT-1</code> → kelishuvchilar va tarix.</li>
+</ol>
+<div class="expect">
+  <ul>
+    <li>Toast: «Изменено правил: 1. Переназначено документов: 1».</li>
+    <li>Jadvalda Бухгалтер = Usanov Zamir.</li>
+    <li>Hujjatda Hasanov Umar o'rnida Usanov Zamir; navbat tartibi saqlangan.</li>
+    <li>Tarixda: «Правило №2349. Бухгалтер: Hasanov Umar → Usanov Zamir».</li>
+    <li>Agar yangi xodimning navbati kelgan bo'lsa (ketma-ket kelishuvda u birinchi), unga «на согласование» bildirishnomasi boradi.</li>
+  </ul>
+</div>
+<figure><img src="FA-5840_jira-skrinshotlar/05_natija_2-qoida-6-hujjat-kochdi.jpg" alt=""><figcaption>Natija: toast va yangilangan jadval</figcaption></figure>
+
+<h3>TC-6. Bir nechta qoida bir vaqtda</h3>
+<ol class="steps">
+  <li>2–3 ta qoidani belgilang (bittasi FA5840-TEST-1).</li>
+  <li>Bitta rolni boshqa xodimga qo'yib, «Переназначить».</li>
+</ol>
+<div class="expect">Oldindan hisobda «правил» soni haqiqatan o'zgaradigan qoidalar soniga teng (shu rolda allaqachon o'sha xodim turgan qoida hisoblanmaydi). Hujjatlar faqat FA5840-TEST-1 bo'yicha ko'chadi.</div>
+
+<h3>TC-7. Bitta qoidani tahrirlash formasi <span class="tag ok">asosiy</span></h3>
+<ol class="steps">
+  <li>FA5840-TEST-1 qatoridagi qalam (tahrirlash) belgisini bosing.</li>
+  <li>Бюджетодержатель ni boshqa xodimga almashtiring → <b>«Изменить»</b>.</li>
+  <li>Chiqqan oynada avval «Отменить», keyin qaytadan «Изменить» → «Переназначить».</li>
+</ol>
+<div class="expect">
+  <ul>
+    <li>Oyna: «Замена участников согласования — Документов…: 1».</li>
+    <li>«Отменить» → hech narsa saqlanmaydi, forma ochiq qoladi.</li>
+    <li>«Переназначить» → toast «Переназначено документов: 1» va «Успешно изменён»; hujjatdagi Бюджетодержатель yangi xodimga o'tadi.</li>
+  </ul>
+</div>
+<div class="grid2">
+  <figure><img src="FA-5840_jira-skrinshotlar/07_tahrir-formasi_popup-3-hujjat.jpg" alt=""><figcaption>Tahrir formasidagi oyna</figcaption></figure>
+  <figure><img src="FA-5840_jira-skrinshotlar/08_tahrir-formasi_natija-3-hujjat.jpg" alt=""><figcaption>Natija</figcaption></figure>
+</div>
+
+<h3>TC-8. Tahrirda faqat boshqa maydon o'zgarsa</h3>
+<ol class="steps"><li>Qoidada faqat «ПО» yoki «Метка» ni o'zgartirib «Изменить».</li></ol>
+<div class="expect">Oyna chiqmaydi, qoida oddiygidek saqlanadi («Успешно изменён»).</div>
+
+<h3>TC-9. Ko'chirilmasligi kerak bo'lgan holatlar <span class="tag warn">salbiy</span></h3>
+<table>
+  <tr><th>Vaziyat</th><th>Kutilgan natija</th></tr>
+  <tr><td>Eski xodim hujjatni <b>allaqachon kelishgan yoki rad etgan</b></td><td>Bu hujjat sanalmaydi va ko'chirilmaydi</td></tr>
+  <tr><td>Yangi xodim shu hujjatda <b>allaqachon bor</b> (boshqa rolda yoki tasdiqlovchi)</td><td>Bu hujjat ko'chirilmaydi (bir xodim ikki marta bo'lmasligi uchun)</td></tr>
+  <tr><td>Eski xodim — kompaniyaning <b>«Утверждающий»i</b> (Murodov Farrux)</td><td>0 hujjat: u hujjatda ishtirokchi emas, tasdiqlovchi</td></tr>
+  <tr><td>Hujjatni kelishuvga qoida initsiatori emas, <b>boshqa xodim qo'lda</b> yuborgan</td><td>Ko'chirilmaydi — faqat avto-kelishuv yuborgan hujjatlar</td></tr>
+  <tr><td>Hujjat kelishuvdan chiqqan (imzolangan, rad etilgan, o'chirilgan)</td><td>Ko'chirilmaydi</td></tr>
+  <tr><td>Rolga qoidadagi <b>o'sha xodimning o'zi</b> tanlangan</td><td>Qoida o'zgargan deb sanalmaydi, 0 hujjat</td></tr>
+  <tr><td>Bitta xodim qoidada <b>ikki rolda</b> (masalan, Исполнитель va Бюджетодержатель) va faqat bitta rol almashtirildi</td><td>Qoida yangilanadi, lekin hujjat ko'chirilmaydi — hujjatda u bitta qator, uni yarmini ko'chirib bo'lmaydi</td></tr>
+</table>
+
+<h2 id="yangi">5. Yangi test hujjatini qanday yaratish</h2>
+<p>Ko'chirish uchun hujjat kerak bo'lsa (masalan, TC-5 dan keyin yana sinash uchun):</p>
+<ol class="steps">
+  <li>Kompaniyani <b>302378936 (NATIJA SARI)</b> ga almashtiring.</li>
+  <li>Bosh sahifa → <b>«+ Акт»</b> → <b>«Акт (Роуминг)»</b>.</li>
+  <li>Акт № — istalgan (masalan <code>FA5840-AKT-2</code>), Дата — bugun.</li>
+  <li><b>Договор №</b> = <code>FA5840-TEST-1</code>, <b>Дата</b> = <code>04.12.2026</code> (qoidadagi bilan aynan bir xil).</li>
+  <li><b>Заказчик</b>: <code>305395454</code> yozing va ro'yxatdan <b>«305395454, "INTERACTIVE ROBOT SOLUTIONS" MCHJ»</b> ni tanlang. <span class="tag bad">«305395454__, …»</span> degan variant emas — u tanlansa nom to'lmaydi.</li>
+  <li>Jadval: ИКПУ (birinchisi), nomi, miqdor 1, narx 1000 → <b>«Создать документ»</b>.</li>
+  <li><b>«Подписать и отправить»</b> → kalit <b>NATIJA SARI KONSALTING</b> → «Подписать» → «Подтвердите оплату на 1,000 сум» → «Подтвердить» → E-IMZO oynasida kalit parolini kiriting.</li>
+  <li>305395454 ga qaytib, hujjat «На согласовании» da ekanini tekshiring.</li>
+</ol>
+<div class="note">Yangi qoida yaratsangiz: jo'natuvchi INN'ga imzo kaliti bor kompaniyani qo'ying (bu kompyuterda kalitlar faqat 302378936 va 305395454 uchun bor). Rollarga Murodov Farrux'ni qo'ymang — u «Утверждающий».</div>
+
+<h2 id="muammo">6. Muammo chiqsa — sabab va tuzatish</h2>
+<p>SQL fayllar: <code>artifactlar/FA-5840_test-stend-kit/</code>. Server <code>185.8.212.57,4446</code>, baza <code>CustomBranchTeamCity-Faktura</code>. Avval har doim <code>01_holat_tekshirish.sql</code>.</p>
+<table>
+  <tr><th style="width:30%">Belgi</th><th>Sabab</th><th style="width:24%">Tuzatish</th></tr>
+  <tr><td>Kompaniyani tanlaganda «Доступ запрещён этому пользователю по выбранному тарифу организации»</td><td>Tarif limiti tufayli foydalanuvchi o'chirilgan (302563857 da 86 dan 81 tasi o'chirilgan)</td><td><code>02_tuzatish.sql</code> → <b>A</b></td></tr>
+  <tr><td>Checkbox ustuni / «Изменить участников» yo'q</td><td>Rolda 66-ruxsat yo'q</td><td><b>B</b></td></tr>
+  <tr><td>«Автоотправка на согласование» tabi yo'q</td><td>Kompaniyada avto-kelishuv o'chirilgan (yoki tarifda yo'q)</td><td><b>C</b></td></tr>
+  <tr><td>Hujjat yuborildi, lekin kelishuvga tushmadi</td><td>Shartnoma №/sana yoki INN qoidaga mos emas; hujjat formal emas; imzo tugamagan</td><td><b>D</b> (tashxis), keyin yangi hujjat</td></tr>
+  <tr><td>Hujjat kelishuvda, lekin «Документов: 0»</td><td>Eski xodim «Утверждающий», allaqachon qaror qilgan yoki yangi xodim hujjatda bor</td><td><b>E</b> va 4-bo'lim TC-9</td></tr>
+  <tr><td>Imzolashda spinner uzoq aylanadi</td><td>E-IMZO alohida oynada kalit parolini kutyapti</td><td>Vazifalar panelidan E-IMZO oynasini oching</td></tr>
+  <tr><td>Login sahifasi o'rniga «Страница 200 / ошибка сценария»</td><td>Brauzerda lokal muhitdan qolgan cookie</td><td><code>https://testaccount.faktura.uz/Logout</code> ni oching, keyin qayta kiring</td></tr>
+</table>
+<div class="note">Avto-kelishuvni mavjud hujjat uchun qayta ishga tushiradigan tugma yo'q — u faqat hujjat imzolab yuborilgan paytda ishlaydi. Sababni tuzatgach, <b>yangi</b> hujjat yuboring.</div>
+
+<h2 id="qaytarish">7. Sinov tugagach</h2>
+<p><code>03_qaytarish.sql</code> tayyorgarlikni qaytaradi:</p>
+<ul>
+  <li>Sardorning 302563857 dagi foydalanuvchisini yana o'chiradi;</li>
+  <li>2349-qoidani o'chirilgan deb belgilaydi.</li>
+</ul>
+<p>Test hujjatlari (206747709 va keyin yaratilganlar) oddiy test hujjatlari bo'lib qoladi.</p>
+
+</main>
+</body>
+</html>
